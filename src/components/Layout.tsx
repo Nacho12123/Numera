@@ -14,7 +14,7 @@ export function Logo() {
         <path d="M15 20h15M22.5 12.5v15" stroke="var(--pencil)" strokeWidth="5" strokeLinecap="round" />
       </svg>
       <span className="logo-text">
-        Saintbit <span>Mate</span>
+        Numera
       </span>
     </span>
   );
@@ -43,7 +43,7 @@ export function Layout() {
       </a>
       <header className="site-header">
         <div className="container header-row">
-          <Link to="/" className="logo-link" aria-label="Saintbit Mate">
+          <Link to="/" className="logo-link" aria-label="Numera">
             <Logo />
           </Link>
           <button
