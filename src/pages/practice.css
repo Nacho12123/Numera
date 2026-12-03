@@ -95,3 +95,4 @@
 @media (max-width: 760px) {
   .practice-top { grid-template-columns: 1fr; }
 }
+.player-name-fixed { font: 750 var(--step-2) var(--font-display); color: var(--ink-strong); }

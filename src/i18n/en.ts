@@ -1,6 +1,8 @@
+import { appEn } from './app-en';
 import type { Dict } from './es';
 
 export const en: Dict = {
+  ...appEn,
   'nav.home': 'Home',
   'nav.practice': 'Practice',
   'nav.teacher': 'Teacher dashboard',

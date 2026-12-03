@@ -10,12 +10,12 @@ import './practice.css';
 
 export function Practice() {
   const { t, tk, pct } = useI18n();
-  const { progress, update, reset } = useProgress();
+  const { progress, update, reset, basePath, cloud, defaultGrade } = useProgress();
   const navigate = useNavigate();
-  const [grade, setGrade] = useState<Grade>(() => progress.sessions.at(-1)?.grade ?? 1);
+  const [grade, setGrade] = useState<Grade>(() => progress.sessions.at(-1)?.grade ?? defaultGrade ?? 1);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  const start = (skill?: SkillId) => navigate(`/practicar/${grade}${skill ? `?habilidad=${skill}` : ''}`);
+  const start = (skill?: SkillId) => navigate(`${basePath}/${grade}${skill ? `?habilidad=${skill}` : ''}`);
 
   return (
     <section className="container page">
@@ -25,15 +25,19 @@ export function Practice() {
           <p>{t('practice.lead')}</p>
         </div>
         <div className="player-card panel">
-          <label className="player-name">
-            {t('practice.name')}
-            <input
-              value={progress.name}
-              maxLength={24}
-              placeholder={t('practice.namePlaceholder')}
-              onChange={(e) => update((p) => ({ ...p, name: e.target.value }))}
-            />
-          </label>
+          {cloud ? (
+            <p className="player-name-fixed">{progress.name}</p>
+          ) : (
+            <label className="player-name">
+              {t('practice.name')}
+              <input
+                value={progress.name}
+                maxLength={24}
+                placeholder={t('practice.namePlaceholder')}
+                onChange={(e) => update((p) => ({ ...p, name: e.target.value }))}
+              />
+            </label>
+          )}
           <p className="player-points">
             <strong>{progress.points.toLocaleString()}</strong> {t('practice.points')}
           </p>
@@ -86,13 +90,13 @@ export function Practice() {
         })}
       </div>
 
-      {progress.sessions.length > 0 && (
+      {reset && progress.sessions.length > 0 && (
         <button
           type="button"
           className="btn btn-ghost reset-btn"
           onClick={() => {
             if (confirmReset) {
-              reset();
+              reset?.();
               setConfirmReset(false);
             } else setConfirmReset(true);
           }}

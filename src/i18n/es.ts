@@ -1,4 +1,6 @@
-export const es = {
+import { appEs } from './app-es';
+
+const base = {
   'nav.home': 'Inicio',
   'nav.practice': 'Practicar',
   'nav.teacher': 'Panel docente',
@@ -217,6 +219,8 @@ export const es = {
   'notFound.title': 'Esta página no existe',
   'notFound.back': 'Volver al inicio',
 };
+
+export const es = { ...base, ...appEs };
 
 export type Dict = Record<keyof typeof es, string>;
 export type TKey = keyof typeof es;

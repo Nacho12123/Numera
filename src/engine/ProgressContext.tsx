@@ -2,14 +2,24 @@ import { createContext, useCallback, useContext, useState, type ReactNode } from
 import { clearProgress, emptyProgress, loadProgress, saveProgress } from './storage';
 import type { Progress } from './types';
 
-interface ProgressCtx {
+export interface ProgressCtx {
   progress: Progress;
   update: (fn: (p: Progress) => Progress) => void;
-  reset: () => void;
+  /** Solo en la demo local */
+  reset?: () => void;
+  /** Ruta base de la práctica: /practicar (demo) o /app/estudiante (producción) */
+  basePath: string;
+  /** true cuando el progreso se guarda en la nube */
+  cloud: boolean;
+  /** Nivel con el que parte la práctica (el del curso del estudiante) */
+  defaultGrade?: 1 | 2 | 3 | 4;
+  /** Error al guardar en la nube, para avisar al estudiante */
+  saveError?: string | null;
 }
 
-const Ctx = createContext<ProgressCtx | null>(null);
+export const ProgressContext = createContext<ProgressCtx | null>(null);
 
+/** Progreso de la demo: vive en el navegador (localStorage). */
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<Progress>(loadProgress);
 
@@ -26,11 +36,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress(emptyProgress());
   }, []);
 
-  return <Ctx.Provider value={{ progress, update, reset }}>{children}</Ctx.Provider>;
+  return (
+    <ProgressContext.Provider value={{ progress, update, reset, basePath: '/practicar', cloud: false }}>
+      {children}
+    </ProgressContext.Provider>
+  );
 }
 
 export function useProgress() {
-  const ctx = useContext(Ctx);
-  if (!ctx) throw new Error('useProgress debe usarse dentro de ProgressProvider');
+  const ctx = useContext(ProgressContext);
+  if (!ctx) throw new Error('useProgress debe usarse dentro de un proveedor de progreso');
   return ctx;
 }
