@@ -4,7 +4,7 @@ import { es, type TKey } from './es';
 
 export type Lang = 'es' | 'en';
 const DICTS = { es, en } as const;
-const KEY = 'cuadrito:lang';
+const KEY = 'numera:lang';
 
 type Params = Record<string, string | number>;
 

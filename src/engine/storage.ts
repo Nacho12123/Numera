@@ -1,6 +1,6 @@
 import type { Progress } from './types';
 
-const KEY = 'cuadrito:progress';
+const KEY = 'numera:progress';
 
 export const emptyProgress = (): Progress => ({
   version: 1,
