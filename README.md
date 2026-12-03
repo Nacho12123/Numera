@@ -1,10 +1,10 @@
-# Cuadrito
+# Numera
 
 **Plataforma de práctica de matemáticas para 1° a 4° básico que ajusta la dificultad a cada estudiante.**
 
 🔗 **Demo en vivo:** https://nacho12123.github.io/Saintbit-mate/
 
-![Portada de Cuadrito](docs/portada.png)
+![Portada de Numera](docs/portada.png)
 
 ---
 
@@ -14,7 +14,7 @@ En una sala de 30 estudiantes hay 30 ritmos distintos. Con la misma guía para t
 
 ## La solución
 
-Cuadrito tiene dos caras:
+Numera tiene dos caras:
 
 - **Para el estudiante:** sesiones cortas de 10 ejercicios jugables, con puntos, rachas y medallas. Cada respuesta ajusta el nivel del ejercicio siguiente.
 - **Para el docente:** un panel con el dominio del curso por habilidad, la actividad semanal y alertas de quién necesita apoyo.
