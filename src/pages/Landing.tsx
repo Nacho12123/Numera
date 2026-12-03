@@ -168,7 +168,7 @@ function ContactSection() {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const body = `${data.get('message')}\n\n${data.get('name')} — ${data.get('school')}\n${data.get('email')}`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Demo Cuadrito')}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Demo Numera')}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
 

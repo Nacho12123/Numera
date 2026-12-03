@@ -11,7 +11,7 @@ export const en: Dict = {
 
   'hero.title': 'Math that adjusts to every child, one exercise at a time.',
   'hero.lead':
-    'Cuadrito is a practice platform for grades 1 to 4. Every answer tunes the difficulty of the next exercise, and teachers see in real time who is moving ahead and who needs support.',
+    'Numera is a practice platform for grades 1 to 4. Every answer tunes the difficulty of the next exercise, and teachers see in real time who is moving ahead and who needs support.',
   'hero.ctaPractice': 'Try it as a student',
   'hero.ctaTeacher': 'See the teacher dashboard',
   'hero.tryTitle': 'Try it right here',
@@ -23,7 +23,7 @@ export const en: Dict = {
   'problem.body':
     'With the same worksheet for everyone, some students get bored and others fall behind. Teachers can’t check every notebook in time to step in.',
 
-  'features.title': 'What Cuadrito does',
+  'features.title': 'What Numera does',
   'features.adaptive.title': 'Practice that adapts',
   'features.adaptive.body':
     'A statistical model estimates mastery of each skill and picks exercises with a 70% chance of success: challenging, but within reach.',
@@ -59,7 +59,7 @@ export const en: Dict = {
   'plans.school.f4': 'Teacher training',
   'plans.cta': 'Request a demo',
 
-  'contact.title': 'Want Cuadrito at your school?',
+  'contact.title': 'Want Numera at your school?',
   'contact.body': 'Write to us and we’ll set up a demo with your teaching team.',
   'contact.name': 'Name',
   'contact.email': 'Email',
@@ -133,7 +133,7 @@ export const en: Dict = {
   'teacher.week': 'W{n}',
   'teacher.sort': 'Sort by {col}',
 
-  'engine.title': 'How Cuadrito adapts',
+  'engine.title': 'How Numera adapts',
   'engine.lead':
     'It isn’t a black box. The engine uses a Rasch model, the kind of model used in standardised testing, with an Elo-style update after every answer.',
   'engine.step1.title': 'Estimate the ability',
