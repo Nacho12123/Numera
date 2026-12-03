@@ -91,7 +91,7 @@ src/
 ## Notas
 
 - Es una **demo de portafolio**: el progreso se guarda solo en el navegador (`localStorage`), y el curso del panel docente usa datos simulados.
-- La versión 1 (HTML/CSS/JS sin frameworks) está conservada en el tag [`v1.0-legacy`](https://github.com/Nacho12123/Saintbit-mate/tree/v1.0-legacy).
+- La versión 1 (HTML/CSS/JS sin frameworks) está conservada en la rama [`v1-legacy`](https://github.com/Nacho12123/Saintbit-mate/tree/v1-legacy).
 
 ## Autor
 
