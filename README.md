@@ -2,13 +2,13 @@
 
 **Plataforma de práctica de matemáticas para 1° a 4° básico que ajusta la dificultad a cada estudiante.**
 
-[![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-1D3A8A?style=for-the-badge)](https://nacho12123.github.io/numera/)
-[![Tests y despliegue](https://github.com/Nacho12123/numera/actions/workflows/deploy.yml/badge.svg)](https://github.com/Nacho12123/numera/actions/workflows/deploy.yml)
+[![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-1D3A8A?style=for-the-badge)](https://nacho12123.github.io/Numera/)
+[![Tests y despliegue](https://github.com/Nacho12123/Numera/actions/workflows/deploy.yml/badge.svg)](https://github.com/Nacho12123/Numera/actions/workflows/deploy.yml)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 
-🔗 **Pruébalo:** https://nacho12123.github.io/numera/
+🔗 **Pruébalo:** https://nacho12123.github.io/Numera/
 
 ![Portada de Numera](docs/portada.png)
 
@@ -73,8 +73,8 @@ La identidad visual se inspira en el **cuaderno cuadriculado de matemáticas**: 
 ## Ejecutar localmente
 
 ```bash
-git clone https://github.com/Nacho12123/numera.git
-cd numera
+git clone https://github.com/Nacho12123/Numera.git
+cd Numera
 npm install
 npm run dev      # servidor de desarrollo
 npm test         # tests del motor
@@ -97,7 +97,7 @@ src/
 ## Notas
 
 - Es una **demo de portafolio**: el progreso se guarda solo en el navegador (`localStorage`), y el curso del panel docente usa datos simulados.
-- El proyecto nació como *Saintbit Mate*. La versión 1 (HTML/CSS/JS sin frameworks) está conservada en la rama [`v1-legacy`](https://github.com/Nacho12123/numera/tree/v1-legacy).
+- El proyecto nació como *Saintbit Mate*. La versión 1 (HTML/CSS/JS sin frameworks) está conservada en la rama [`v1-legacy`](https://github.com/Nacho12123/Numera/tree/v1-legacy).
 
 ## Autor
 
