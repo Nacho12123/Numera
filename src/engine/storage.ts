@@ -1,6 +1,6 @@
 import type { Progress } from './types';
 
-const KEY = 'saintbit-mate:progress';
+const KEY = 'cuadrito:progress';
 
 export const emptyProgress = (): Progress => ({
   version: 1,
