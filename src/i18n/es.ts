@@ -9,7 +9,7 @@ export const es = {
 
   'hero.title': 'Matemáticas que se ajustan a cada niño, un ejercicio a la vez.',
   'hero.lead':
-    'Saintbit Mate es una plataforma de práctica para 1° a 4° básico. Cada respuesta ajusta la dificultad del siguiente ejercicio, y el docente ve en tiempo real quién avanza y quién necesita apoyo.',
+    'Numera es una plataforma de práctica para 1° a 4° básico. Cada respuesta ajusta la dificultad del siguiente ejercicio, y el docente ve en tiempo real quién avanza y quién necesita apoyo.',
   'hero.ctaPractice': 'Probar como estudiante',
   'hero.ctaTeacher': 'Ver el panel docente',
   'hero.tryTitle': 'Pruébalo aquí mismo',
@@ -21,7 +21,7 @@ export const es = {
   'problem.body':
     'Con la misma guía para todos, algunos estudiantes se aburren y otros se quedan atrás. El docente no alcanza a revisar cada cuaderno a tiempo para intervenir.',
 
-  'features.title': 'Qué hace Saintbit Mate',
+  'features.title': 'Qué hace Numera',
   'features.adaptive.title': 'Práctica que se adapta',
   'features.adaptive.body':
     'Un modelo estadístico estima el dominio de cada habilidad y elige ejercicios con un 70 % de probabilidad de acierto: desafiantes, pero alcanzables.',
@@ -57,7 +57,7 @@ export const es = {
   'plans.school.f4': 'Capacitación para docentes',
   'plans.cta': 'Solicitar demo',
 
-  'contact.title': '¿Quieres llevar Saintbit Mate a tu colegio?',
+  'contact.title': '¿Quieres llevar Numera a tu colegio?',
   'contact.body': 'Escríbenos y coordinamos una demostración con tu equipo docente.',
   'contact.name': 'Nombre',
   'contact.email': 'Correo',
@@ -131,7 +131,7 @@ export const es = {
   'teacher.week': 'S{n}',
   'teacher.sort': 'Ordenar por {col}',
 
-  'engine.title': 'Cómo se adapta Saintbit Mate',
+  'engine.title': 'Cómo se adapta Numera',
   'engine.lead':
     'No es una caja negra. El motor usa un modelo de Rasch, el mismo tipo de modelo que se usa en pruebas estandarizadas, con una actualización tipo Elo después de cada respuesta.',
   'engine.step1.title': 'Estima la habilidad',
