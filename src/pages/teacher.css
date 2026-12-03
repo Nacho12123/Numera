@@ -1,0 +1,82 @@
+.teacher .page-head { max-width: 52rem; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 1.5rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1.5px solid var(--line);
+}
+.kpis > div { padding: 1rem 1rem 1.1rem 0; }
+.kpis > div + div { padding-left: 1rem; border-left: 1.5px solid var(--line); }
+.kpis dt { font-size: var(--step--1); color: var(--muted); }
+.kpis dd { margin: 0.2rem 0 0; font: 800 var(--step-3) / 1 var(--font-display); color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+.kpis dd small { font-size: var(--step-0); color: var(--muted); font-weight: 600; }
+.kpi-alert dd { color: var(--margin); }
+
+.teacher-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-areas: 'mastery activity' 'mastery alerts';
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.teacher-grid > :nth-child(1) { grid-area: mastery; }
+.teacher-grid > :nth-child(2) { grid-area: activity; }
+.teacher-grid > :nth-child(3) { grid-area: alerts; }
+.teacher figure { margin: 0; }
+.teacher figcaption, .teacher .panel > h2 { margin-bottom: 1rem; }
+.teacher h2 { font-size: var(--step-1); }
+.teacher figcaption p { color: var(--muted); font-size: var(--step--1); margin-top: 0.2rem; }
+
+.alerts h2 { display: flex; align-items: center; gap: 0.5rem; }
+.alert-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--margin);
+  color: var(--white);
+  font: 800 0.95rem / 1 var(--font-body);
+}
+.alerts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; max-height: 220px; overflow-y: auto; }
+.alerts li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.alerts li span { color: var(--muted); font-size: var(--step--1); text-align: right; }
+
+.table-panel h2 { margin-bottom: 1rem; }
+.table-scroll { overflow-x: auto; }
+.students { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: var(--step--1); }
+.students th, .students td { padding: 0.5rem 0.55rem; white-space: nowrap; }
+.students thead th { text-align: left; vertical-align: bottom; border-bottom: 2px solid var(--ink); }
+.students thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  font: 700 var(--step--1) var(--font-body);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  white-space: normal;
+}
+.col-skill button { max-width: 6.5rem; }
+.sort-arrow { font-size: 0.65rem; color: var(--ink); min-width: 0.7rem; }
+.students tbody th { text-align: left; font-weight: 700; }
+.col-name { position: sticky; left: 0; background: var(--white); z-index: 1; }
+.students .num { text-align: right; font-variant-numeric: tabular-nums; }
+.students .strong { font-weight: 700; }
+.students .heat { text-align: center; font-variant-numeric: tabular-nums; border-radius: 4px; min-width: 4rem; }
+.students .heat.empty { color: var(--muted); background: var(--paper); }
+.students .stale { color: var(--margin); font-weight: 700; }
+.students tr.is-you th, .students tr.is-you .num { background: var(--pencil-soft); }
+.students tbody tr:hover th { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .kpis > div:nth-child(n + 3) { border-top: 1.5px solid var(--line); }
+  .teacher-grid { grid-template-columns: 1fr; grid-template-areas: 'mastery' 'activity' 'alerts'; }
+}
