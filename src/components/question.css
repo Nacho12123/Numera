@@ -1,0 +1,91 @@
+.qcard {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.qcard-prompt {
+  font-size: var(--step-2);
+  outline: none;
+}
+.qcard-compact .qcard-prompt { font-size: var(--step-1); }
+
+.qcard-expression {
+  font: 800 clamp(2.6rem, 2rem + 4vw, 4.4rem) / 1 var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+.qcard-compact .qcard-expression { font-size: clamp(2.4rem, 2rem + 2vw, 3.4rem); }
+
+.qcard-visual {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.25rem;
+}
+
+.qcard-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .qcard:not(.qcard-compact) .qcard-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 64px;
+  padding: 0.75rem;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 3px 3px 0 var(--ink);
+  font: 700 var(--step-2) / 1.1 var(--font-display);
+  color: var(--ink-strong);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+.qcard-compact .choice { min-height: 56px; font-size: var(--step-1); }
+.choice:hover:not([disabled]) { background: var(--pencil-soft); }
+.choice:active:not([disabled]) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.choice[disabled] { cursor: default; }
+
+.choice-key {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font: 700 0.75rem / 1 var(--font-body);
+  color: var(--muted);
+}
+.choice-label { font-variant-numeric: tabular-nums; }
+
+.choice.is-correct {
+  background: var(--chalk-soft);
+  border-color: var(--chalk);
+  box-shadow: 3px 3px 0 var(--chalk);
+  color: var(--chalk);
+  animation: pop 0.35s ease;
+}
+.choice.is-wrong {
+  background: var(--error-soft);
+  border-color: var(--margin);
+  box-shadow: 3px 3px 0 var(--margin);
+  color: #b3261e;
+  animation: shake 0.35s ease;
+}
+.choice.is-dim { opacity: 0.45; }
+
+@keyframes pop {
+  50% { transform: scale(1.05); }
+}
+@keyframes shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
