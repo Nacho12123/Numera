@@ -76,3 +76,4 @@
   .session-stats { grid-column: 1 / -1; justify-content: flex-end; order: -1; }
   .session-feedback .btn { width: 100%; }
 }
+.results-error { color: #b3261e; font-weight: 700; }

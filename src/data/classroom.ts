@@ -97,9 +97,9 @@ export interface ClassSummary {
   needSupport: { row: StudentRow; skill: SkillId; value: number }[];
 }
 
-export function summarize(rows: StudentRow[]): ClassSummary {
+export function summarize(rows: StudentRow[], skills: SkillId[] = CLASS_SKILLS): ClassSummary {
   const active = rows.filter((r) => r.lastDaysAgo !== null && r.lastDaysAgo <= 7).length;
-  const skillAverages = CLASS_SKILLS.map((skill) => {
+  const skillAverages = skills.map((skill) => {
     const vals = rows.map((r) => r.mastery[skill]).filter((v): v is number => v !== undefined);
     return { skill, value: vals.reduce((a, b) => a + b, 0) / Math.max(vals.length, 1) };
   });
@@ -108,15 +108,17 @@ export function summarize(rows: StudentRow[]): ClassSummary {
   const needSupport = rows
     .filter((r) => !r.isYou)
     .map((row) => {
-      const [skill, value] = (Object.entries(row.mastery) as [SkillId, number][]).sort((a, b) => a[1] - b[1])[0];
+      const entries = (Object.entries(row.mastery) as [SkillId, number][]).filter(([s]) => skills.includes(s));
+      if (!entries.length) return null;
+      const [skill, value] = entries.sort((a, b) => a[1] - b[1])[0];
       return { row, skill, value };
     })
-    .filter((x) => x.value < 0.2)
+    .filter((x): x is { row: StudentRow; skill: SkillId; value: number } => x !== null && x.value < 0.2)
     .sort((a, b) => a.value - b.value);
   return {
     active,
     total: rows.length,
-    accuracy: rows.reduce((a, r) => a + r.accuracy, 0) / rows.length,
+    accuracy: rows.length ? rows.reduce((a, r) => a + r.accuracy, 0) / rows.length : 0,
     minutes: rows.reduce((a, r) => a + r.minutesThisWeek, 0),
     skillAverages,
     weeklySessions,
@@ -125,3 +127,45 @@ export function summarize(rows: StudentRow[]): ClassSummary {
 }
 
 export { MASTERY_THRESHOLD };
+
+/** Construye las filas del panel docente a partir de los datos reales de la base de datos. */
+export function rowsFromCloud(
+  students: { id: string; display_name: string; consent: boolean }[],
+  ratings: { student_id: string; skill: SkillId; theta: number; attempts: number; correct: number }[],
+  sessions: { student_id: string; correct: number; total: number; seconds: number; created_at: string }[],
+  skills: SkillId[],
+  now = Date.now(),
+): StudentRow[] {
+  return students
+    .filter((s) => s.consent)
+    .map((s) => {
+      const m: Partial<Record<SkillId, number>> = {};
+      for (const r of ratings) if (r.student_id === s.id && skills.includes(r.skill)) m[r.skill] = mastery(r);
+      const mine = sessions.filter((x) => x.student_id === s.id);
+      const practiced = Object.values(m) as number[];
+      const total = mine.reduce((a, x) => a + x.total, 0);
+      const correct = mine.reduce((a, x) => a + x.correct, 0);
+      const weekly = Array.from({ length: WEEKS }, (_, w) => {
+        const end = now - (WEEKS - 1 - w) * 7 * 864e5;
+        const start = end - 7 * 864e5;
+        return mine.filter((x) => {
+          const t = new Date(x.created_at).getTime();
+          return t > start && t <= end;
+        }).length;
+      });
+      const last = mine.reduce((a, x) => Math.max(a, new Date(x.created_at).getTime()), 0);
+      return {
+        id: s.id,
+        name: s.display_name,
+        mastery: m,
+        average: practiced.length ? practiced.reduce((a, b) => a + b, 0) / practiced.length : 0,
+        sessions: mine.length,
+        accuracy: total ? correct / total : 0,
+        minutesThisWeek: Math.round(
+          mine.filter((x) => new Date(x.created_at).getTime() > now - 7 * 864e5).reduce((a, x) => a + x.seconds, 0) / 60,
+        ),
+        lastDaysAgo: last ? Math.floor((now - last) / 864e5) : null,
+        weekly,
+      };
+    });
+}

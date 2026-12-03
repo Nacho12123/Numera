@@ -23,13 +23,14 @@ export function Session() {
   const params = useParams();
   const grade = Number(params.grade) as Grade;
   const [run, setRun] = useState(0);
-  if (![1, 2, 3, 4].includes(grade)) return <Navigate to="/practicar" replace />;
+  const { basePath } = useProgress();
+  if (![1, 2, 3, 4].includes(grade)) return <Navigate to={basePath} replace />;
   return <SessionRun key={`${grade}-${run}`} grade={grade} onRestart={() => setRun((r) => r + 1)} />;
 }
 
 function SessionRun({ grade, onRestart }: { grade: Grade; onRestart: () => void }) {
   const { t, tk, pct } = useI18n();
-  const { progress, update } = useProgress();
+  const { progress, update, basePath, saveError } = useProgress();
   const [search] = useSearchParams();
 
   const pool = useMemo<SkillId[]>(() => {
@@ -165,11 +166,16 @@ function SessionRun({ grade, onRestart }: { grade: Grade; onRestart: () => void 
               })}
             </ul>
           </div>
+          {saveError && (
+            <p className="results-error" role="alert">
+              {t('app.saveError')}
+            </p>
+          )}
           <div className="results-actions">
             <button type="button" className="btn btn-primary" onClick={onRestart}>
               {t('results.again')}
             </button>
-            <Link to="/practicar" className="btn btn-secondary">
+            <Link to={basePath} className="btn btn-secondary">
               {t('results.back')}
             </Link>
           </div>
@@ -184,7 +190,7 @@ function SessionRun({ grade, onRestart }: { grade: Grade; onRestart: () => void 
     <section className="session grid-paper">
       <div className="container session-inner">
         <div className="session-bar">
-          <Link to="/practicar" className="btn btn-ghost">
+          <Link to={basePath} className="btn btn-ghost">
             ✕ {t('session.exit')}
           </Link>
           <div className="session-progress" role="progressbar" aria-valuemin={0} aria-valuemax={TOTAL} aria-valuenow={index + (selected ? 1 : 0)} aria-label={t('session.question', { n: index + 1, total: TOTAL })}>
