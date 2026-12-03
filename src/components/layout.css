@@ -1,0 +1,88 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 249, 252, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--line);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+
+.logo-link { text-decoration: none; }
+.logo { display: inline-flex; align-items: center; gap: 0.6rem; }
+.logo-text {
+  font: 750 1.3rem / 1 var(--font-display);
+  color: var(--ink-strong);
+  letter-spacing: -0.02em;
+}
+.logo-text span { color: var(--margin); }
+
+.btn.menu-toggle { display: none; }
+
+.site-nav { display: flex; align-items: center; gap: 1.25rem; }
+.site-nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.site-nav ul a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-nav ul a:hover { background: var(--paper-deep); }
+.site-nav ul a.active { color: var(--ink); box-shadow: inset 0 -3px 0 var(--pencil); border-radius: 0; }
+
+.lang-switch { display: inline-flex; border: 1.5px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+.lang-switch button {
+  min-width: 44px;
+  min-height: 40px;
+  border: 0;
+  background: var(--white);
+  font: 700 0.85rem / 1 var(--font-body);
+  color: var(--muted);
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
+
+.nav-cta { min-height: 44px; padding-block: 0.5rem; }
+
+@media (max-width: 900px) {
+  .btn.menu-toggle { display: inline-flex; }
+  .site-nav {
+    display: none;
+    position: absolute;
+    inset: 68px 0 auto 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem var(--margin-x) 1.5rem;
+    background: var(--paper);
+    border-bottom: 1.5px solid var(--line);
+  }
+  .site-nav.is-open { display: flex; }
+  .site-nav ul { flex-direction: column; }
+  .site-nav ul a { padding: 0.8rem 0.5rem; font-size: var(--step-1); }
+  .lang-switch { align-self: flex-start; }
+}
+
+.site-footer {
+  border-top: 1.5px solid var(--line);
+  padding-block: 2rem;
+  background: var(--paper-deep);
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.footer-text { color: var(--muted); font-size: var(--step--1); }
+.footer-links { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; font-weight: 700; }
