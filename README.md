@@ -54,6 +54,17 @@ P(acierto) = 1 / (1 + e^-(θ − b))
 
 El código está en [`src/engine/adaptive.ts`](src/engine/adaptive.ts) y tiene tests en [`src/engine/engine.test.ts`](src/engine/engine.test.ts).
 
+## Versión de producción
+
+Además de la demo, Numera tiene un modo con cuentas reales sobre **Supabase**:
+
+- **Docentes:** crean cursos, agregan estudiantes, imprimen tarjetas de acceso y cartas para apoderados, y ven el panel con datos reales.
+- **Estudiantes:** entran sin correo, con el código del curso y una clave de 3 dibujos. Su progreso se guarda en la nube.
+- **Apoderados:** vinculan a su hijo con un código, dan la autorización en línea, ven su avance y pueden retirar la autorización, lo que borra los datos.
+- **Privacidad por diseño:** seguridad por fila (RLS) en todas las tablas, claves cifradas con bcrypt, bloqueo por intentos fallidos, datos mínimos y nada se guarda sin autorización del apoderado.
+
+El esquema está en [`supabase/migrations`](supabase/migrations), las reglas de seguridad se prueban automáticamente en [`supabase/rls.test.ts`](supabase/rls.test.ts) y la guía de configuración está en [`docs/PRODUCCION.md`](docs/PRODUCCION.md).
+
 ## Stack
 
 | Capa | Tecnología |
@@ -61,7 +72,8 @@ El código está en [`src/engine/adaptive.ts`](src/engine/adaptive.ts) y tiene t
 | UI | React 18 + TypeScript |
 | Build | Vite |
 | Rutas | React Router (HashRouter, compatible con GitHub Pages) |
-| Tests | Vitest |
+| Backend | Supabase: PostgreSQL, Auth y Row Level Security |
+| Tests | Vitest + PGlite (pruebas de seguridad de la base de datos) |
 | Gráficos | SVG propio, sin librerías |
 | Tipografías | Bricolage Grotesque y Lexend (autoalojadas) |
 | CI/CD | GitHub Actions → GitHub Pages |
@@ -77,7 +89,7 @@ git clone https://github.com/Nacho12123/Numera.git
 cd Numera
 npm install
 npm run dev      # servidor de desarrollo
-npm test         # tests del motor
+npm test         # tests del motor y de seguridad de la base de datos
 npm run build    # build de producción en dist/
 ```
 
@@ -88,15 +100,20 @@ Para que el formulario de "Solicitar demo" envíe a tu correo, completa `CONTACT
 ```
 src/
 ├── engine/        # Generadores de ejercicios, motor adaptativo, medallas y progreso
+├── lib/           # Cliente de Supabase, autenticación y API
 ├── data/          # Curso simulado para el panel docente
 ├── components/    # Tarjeta de pregunta, visuales SVG, gráficos y layout
 ├── pages/         # Portada, práctica, sesión, panel docente y motor
+│   └── app/       # Producción: ingreso, docentes, estudiantes, apoderados, textos legales
 └── i18n/          # Textos en español e inglés
+supabase/
+├── migrations/    # Esquema SQL, RLS y funciones
+└── rls.test.ts    # Pruebas de seguridad con PGlite
 ```
 
 ## Notas
 
-- Es una **demo de portafolio**: el progreso se guarda solo en el navegador (`localStorage`), y el curso del panel docente usa datos simulados.
+- Sin configurar Supabase, el sitio funciona como **demo**: el progreso se guarda en el navegador (`localStorage`) y el panel docente usa un curso simulado.
 - El proyecto nació como *Saintbit Mate*. La versión 1 (HTML/CSS/JS sin frameworks) está conservada en la rama [`v1-legacy`](https://github.com/Nacho12123/Numera/tree/v1-legacy).
 
 ## Autor

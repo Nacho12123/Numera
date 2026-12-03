@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { CONTACT_EMAIL, GITHUB_URL } from '../config';
 import { useI18n, type Lang } from '../i18n';
+import { useAuth } from '../lib/auth';
+import { isCloudConfigured } from '../lib/supabase';
 import './layout.css';
 
 export function Logo() {
@@ -24,6 +26,8 @@ export function Layout() {
   const { t, lang, setLang } = useI18n();
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { profile, student } = useAuth();
+  const accountPath = profile ? (profile.role === 'teacher' ? '/app/docente' : '/app/apoderado') : student ? '/app/estudiante' : '/entrar';
 
   useEffect(() => {
     setOpen(false);
@@ -73,6 +77,11 @@ export function Layout() {
                 </button>
               ))}
             </div>
+            {isCloudConfigured && (
+              <Link to={accountPath} className="btn btn-secondary nav-cta">
+                {profile || student ? t('nav.myAccount') : t('nav.signIn')}
+              </Link>
+            )}
             <Link to="/#contacto" className="btn btn-highlight nav-cta">
               {t('nav.contact')}
             </Link>
@@ -87,9 +96,15 @@ export function Layout() {
           <Logo />
           <div className="footer-text">
             <p>{t('footer.made')}</p>
-            <p>{t('footer.demo')}</p>
+            {!isCloudConfigured && <p>{t('footer.demo')}</p>}
           </div>
           <ul className="footer-links">
+            <li>
+              <Link to="/privacidad">{t('footer.privacy')}</Link>
+            </li>
+            <li>
+              <Link to="/terminos">{t('footer.terms')}</Link>
+            </li>
             <li>
               <a href={GITHUB_URL} target="_blank" rel="noreferrer">
                 GitHub
